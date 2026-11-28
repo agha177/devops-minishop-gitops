@@ -20,7 +20,7 @@ images:
   newTag: 4d1693a
 - name: minishop-frontend
   newName: 861097501014.dkr.ecr.us-east-1.amazonaws.com/minishop-frontend
-  newTag: 4d1693a
+  newTag: invalid-test-tag
 
 patches:
 - path: serviceaccount-patch.yaml
