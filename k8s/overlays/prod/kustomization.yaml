@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: minishop-prod
+
+resources:
+  - ../../base
+  - serviceaccount.yaml
+
+replicas:
+  - name: backend
+    count: 2
+  - name: frontend
+    count: 2
+
+images:
+  - name: minishop-backend
+    newName: 861097501014.dkr.ecr.us-east-1.amazonaws.com/minishop-backend
+    newTag: 4d1693a
+
+  - name: minishop-frontend
+    newName: 861097501014.dkr.ecr.us-east-1.amazonaws.com/minishop-frontend
+    newTag: 4d1693a
+
+patches:
+  - path: postgres-patch.yaml
+  - path: ingress-patch.yaml
+  - path: serviceaccount-patch.yaml

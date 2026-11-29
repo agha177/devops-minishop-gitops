@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minishop-prod
+  namespace: argocd
+spec:
+  project: minishop
+
+  source:
+    repoURL: https://github.com/agha177/devops-minishop-gitops.git
+    targetRevision: main
+    path: k8s/overlays/prod
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: minishop-prod
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
